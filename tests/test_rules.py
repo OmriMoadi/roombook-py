@@ -23,6 +23,14 @@ def test_overlaps_containment():
     assert overlaps(at(SUNDAY, "09:00"), at(SUNDAY, "12:00"), at(SUNDAY, "10:00"), at(SUNDAY, "10:30"))
 
 
+def test_back_to_back_is_not_overlap():
+    # R3: a booking that starts exactly when the previous one ends is allowed
+    assert not overlaps(
+        at(SUNDAY, "10:00"), at(SUNDAY, "11:00"),
+        at(SUNDAY, "11:00"), at(SUNDAY, "12:00"),
+    )
+
+
 def test_valid_booking_has_no_errors(rooms):
     assert validate_booking(booking(), rooms[0], []) == []
 
